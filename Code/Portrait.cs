@@ -2,7 +2,9 @@ using Sandbox;
 
 internal sealed partial class WalkerOutfit
 {
-    void Portrait()
+    void Portrait() => DrawPortrait( cut, rig.Head.GameObject, skin, leather );
+
+    internal static void DrawPortrait( Tailor cut, GameObject head, Color skin, Color leather )
     {
         var hair = new Color(.105f,.077f,.064f);
         var ash = new Color(.168f,.124f,.09f);
@@ -52,6 +54,6 @@ internal sealed partial class WalkerOutfit
         Lock( hair,.97f,4.22f,2.41f,1.51f,.47f );
         Lock( hair,.66f,4.58f,.92f,.07f,-.38f );
         Lock( ash,.95f,4.69f,.45f,-.82f,-.86f );
-        cut.Attach( rig.Head, "Curtains and stubble", 1, 1, heightScale: PlayerBody.HeadScaleZ );
+        cut.AttachTo( head, "Portrait", new Vector3(1,1,PlayerBody.HeadScaleZ) );
     }
 }
